@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>羽村市女性合唱団 コールひまわり | 公式ホームページ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans JP & Shippori Mincho -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Musical & UI Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sunflower: {
+                            light: '#FFF8E1',
+                            soft: '#FFECB3',
+                            main: '#FFD54F',
+                            bright: '#FFC107',
+                            deep: '#FFB300',
+                            dark: '#FF8F00',
+                        },
+                        leaf: {
+                            light: '#E8F5E9',
+                            main: '#4CAF50',
+                            dark: '#2E7D32',
+                        },
+                        earth: {
+                            light: '#EFEBE9',
+                            main: '#6D4C41',
+                            dark: '#3E2723',
+                        },
+                        cream: '#FFFDF7',
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                        serif: ['"Shippori Mincho"', 'serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'spin-slow': 'spin 24s linear infinite',
+                        'bounce-soft': 'bounceSoft 2s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        bounceSoft: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-4px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* カスタム装飾・ベーススタイル */
+        body {
+            background-color: #FFFDF7;
+            color: #3E2723;
+            overflow-x: hidden;
+        }
+        .bg-sunburst {
+            background: radial-gradient(circle at 80% 20%, rgba(255, 213, 79, 0.35) 0%, rgba(255, 248, 225, 0.6) 45%, rgba(255, 253, 247, 1) 100%);
+        }
+        .music-staff-bg {
+            background-image: repeating-linear-gradient(
+                to bottom,
+                transparent 0px,
+                transparent 11px,
+                rgba(255, 179, 0, 0.14) 12px
+            );
+            background-size: 100% 60px;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(109, 76, 65, 0.08), 0 8px 10px -6px rgba(255, 179, 0, 0.1);
+        }
+        /* アコーディオン用スムーズトランジション */
+        .accordion-content {
+            transition: max-height 0.35s ease-out, opacity 0.3s ease-out, padding 0.3s ease;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 500px;
+            opacity: 1;
+        }
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-sunflower-main selection:text-earth-dark">
+
+    <!-- ==================== ヘッダー・ナビゲーション ==================== -->
+    <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b border-sunflower-soft shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- ロゴ・団名 -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <!-- ひまわりSVGロゴ -->
+                    <div class="w-11 h-11 flex-shrink-0 transition-transform duration-500 group-hover:rotate-45">
+                        <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-sm" aria-hidden="true">
+                            <!-- 花びら -->
+                            <g fill="#FFC107">
+                                <ellipse cx="50" cy="14" rx="8" ry="18"/>
+                                <ellipse cx="50" cy="86" rx="8" ry="18"/>
+                                <ellipse cx="14" cy="50" rx="18" ry="8"/>
+                                <ellipse cx="86" cy="50" rx="18" ry="8"/>
+                                <ellipse cx="24.5" cy="24.5" rx="8" ry="18" transform="rotate(-45 24.5 24.5)"/>
+                                <ellipse cx="75.5" cy="75.5" rx="8" ry="18" transform="rotate(-45 75.5 75.5)"/>
+                                <ellipse cx="75.5" cy="24.5" rx="8" ry="18" transform="rotate(45 75.5 24.5)"/>
+                                <ellipse cx="24.5" cy="75.5" rx="8" ry="18" transform="rotate(45 24.5 75.5)"/>
+                            </g>
+                            <g fill="#FFD54F">
+                                <ellipse cx="50" cy="15" rx="6" ry="16" transform="rotate(22.5 50 50)"/>
+                                <ellipse cx="50" cy="15" rx="6" ry="16" transform="rotate(67.5 50 50)"/>
+                                <ellipse cx="50" cy="15" rx="6" ry="16" transform="rotate(112.5 50 50)"/>
+                                <ellipse cx="50" cy="15" rx="6" ry="16" transform="rotate(157.5 50 50)"/>
+                                <ellipse cx="50" cy="15" rx="6" ry="16" transform="rotate(202.5 50 50)"/>
+                                <ellipse cx="50" cy="15" rx="6" ry="16" transform="rotate(247.5 50 50)"/>
+                                <ellipse cx="50" cy="15" rx="6" ry="16" transform="rotate(292.5 50 50)"/>
+                                <ellipse cx="50" cy="15" rx="6" ry="16" transform="rotate(337.5 50 50)"/>
+                            </g>
+                            <!-- 中心の種部分 -->
+                            <circle cx="50" cy="50" r="21" fill="#6D4C41"/>
+                            <circle cx="50" cy="50" r="17" fill="#5D4037" stroke="#FFB300" stroke-width="1.5" stroke-dasharray="3 3"/>
+                            <!-- 音符のアクセント -->
+                            <path d="M53 41v12.5a4.5 4.5 0 1 1-2-3.7V43l7-2v3.5l-5 1.5z" fill="#FFD54F"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block text-xs font-bold tracking-wider text-leaf-dark">東京都羽村市</span>
+                        <span class="block font-serif text-lg sm:text-xl font-bold text-earth-dark tracking-tight">女性合唱団 コールひまわり</span>
+                    </div>
+                </a>
+
+                <!-- PC用ナビゲーション -->
+                <nav class="hidden md:flex items-center space-x-5 lg:space-x-6 text-sm font-bold text-earth-main">
+                    <a href="#about" class="hover:text-sunflower-dark transition-colors py-2">合唱団について</a>
+                    <a href="#gallery" class="hover:text-sunflower-dark transition-colors py-2">フォトギャラリー</a>
+                    <a href="#videos" class="hover:text-sunflower-dark transition-colors py-2">演奏動画</a>
+                    <a href="#schedule" class="hover:text-sunflower-dark transition-colors py-2">練習案内</a>
+                    <a href="#concerts" class="hover:text-sunflower-dark transition-colors py-2">活動実績</a>
+                    <a href="#qa" class="hover:text-sunflower-dark transition-colors py-2">Q&A</a>
+                    <a href="#contact" class="bg-gradient-to-r from-sunflower-bright to-sunflower-deep hover:from-sunflower-deep hover:to-sunflower-dark text-earth-dark px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 flex items-center gap-2">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>見学・お問い合わせ</span>
+                    </a>
+                </nav>
+
+                <!-- モバイル用ハンバーガーボタン -->
+                <button id="mobile-menu-btn" type="button" class="md:hidden p-3 rounded-xl text-earth-dark hover:bg-sunflower-light focus:outline-none focus:ring-2 focus:ring-sunflower-bright" aria-label="メニューを開く">
+                    <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- モバイル用ドロワーメニュー -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-sunflower-soft px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#about" class="mobile-link block px-4 py-3 rounded-xl text-base font-bold text-earth-dark hover:bg-sunflower-light">
+                <i class="fa-solid fa-music text-sunflower-deep w-6"></i> 合唱団について
+            </a>
+            <a href="#gallery" class="mobile-link block px-4 py-3 rounded-xl text-base font-bold text-earth-dark hover:bg-sunflower-light">
+                <i class="fa-regular fa-images text-sunflower-deep w-6"></i> フォトギャラリー
+            </a>
+            <a href="#videos" class="mobile-link block px-4 py-3 rounded-xl text-base font-bold text-earth-dark hover:bg-sunflower-light">
+                <i class="fa-brands fa-youtube text-sunflower-deep w-6"></i> 演奏動画（YouTube）
+            </a>
+            <a href="#schedule" class="mobile-link block px-4 py-3 rounded-xl text-base font-bold text-earth-dark hover:bg-sunflower-light">
+                <i class="fa-regular fa-calendar-check text-sunflower-deep w-6"></i> 練習案内・アクセス
+            </a>
+            <a href="#concerts" class="mobile-link block px-4 py-3 rounded-xl text-base font-bold text-earth-dark hover:bg-sunflower-light">
+                <i class="fa-solid fa-microphone-lines text-sunflower-deep w-6"></i> 演奏会・活動実績
+            </a>
+            <a href="#qa" class="mobile-link block px-4 py-3 rounded-xl text-base font-bold text-earth-dark hover:bg-sunflower-light">
+                <i class="fa-regular fa-circle-question text-sunflower-deep w-6"></i> よくある質問（Q&A）
+            </a>
+            <div class="pt-2">
+                <a href="#contact" class="mobile-link block w-full text-center bg-gradient-to-r from-sunflower-bright to-sunflower-deep text-earth-dark font-bold py-3.5 rounded-full shadow-md">
+                    <i class="fa-solid fa-paper-plane mr-2"></i> 見学申し込み・お問い合わせ
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== ヒーローセクション ==================== -->
+    <section class="relative bg-sunburst music-staff-bg pt-8 pb-16 sm:pt-14 sm:pb-24 overflow-hidden">
+        <!-- 背景の装飾ひまわり（右上） -->
+        <div class="hidden sm:block absolute -top-12 -right-12 w-72 h-72 opacity-20 pointer-events-none animate-spin-slow">
+            <svg viewBox="0 0 100 100" class="w-full h-full">
+                <g fill="#FFB300">
+                    <ellipse cx="50" cy="12" rx="7" ry="20"/>
+                    <ellipse cx="50" cy="88" rx="7" ry="20"/>
+                    <ellipse cx="12" cy="50" rx="20" ry="7"/>
+                    <ellipse cx="88" cy="50" rx="20" ry="7"/>
+                    <ellipse cx="22" cy="22" rx="7" ry="20" transform="rotate(-45 22 22)"/>
+                    <ellipse cx="78" cy="78" rx="7" ry="20" transform="rotate(-45 78 78)"/>
+                    <ellipse cx="78" cy="22" rx="7" ry="20" transform="rotate(45 78 22)"/>
+                    <ellipse cx="22" cy="78" rx="7" ry="20" transform="rotate(45 22 78)"/>
+                </g>
+                <circle cx="50" cy="50" r="22" fill="#6D4C41"/>
+            </svg>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- ★ 訪問者カウンターバナー（トップに明るく配置） ★ -->
+            <div class="flex justify-center mb-8 sm:mb-10">
+                <div id="visitor-badge" class="inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-3 bg-white/95 border-2 border-sunflower-bright px-5 py-2.5 sm:px-7 sm:py-3 rounded-full shadow-md transition-all">
+                    <div class="flex items-center gap-2">
+                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-sunflower-light text-sunflower-dark">
+                            <i class="fa-solid fa-sun text-sm animate-spin-slow"></i>
+                        </span>
+                        <span class="text-xs sm:text-sm font-bold text-earth-main">ようこそ！あなたは</span>
+                    </div>
+                    <div class="flex items-baseline gap-1.5">
+                        <span id="visitor-count" class="font-serif text-2xl sm:text-3xl font-bold text-sunflower-dark tracking-widest bg-sunflower-light px-3 py-0.5 rounded-lg border border-sunflower-main">
+                            01,248
+                        </span>
+                        <span class="text-xs sm:text-sm font-bold text-earth-dark">人目の訪問者です♪</span>
+                    </div>
+                    <span id="kiriban-tag" class="hidden text-xs font-bold bg-leaf-main text-white px-2.5 py-1 rounded-full animate-bounce">
+                        🎉 素敵なご縁に感謝！
+                    </span>
+                </div>
+            </div>
+
+            <!-- メインコンテンツグリッド -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                <!-- 左カラム：キャッチコピーとボタン -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-leaf-light text-leaf-dark border border-leaf-main/30 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold">
+                        <i class="fa-solid fa-seedling"></i>
+                        <span>新団員募集中！初心者の方も大歓迎です</span>
+                    </div>
+
+                    <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-earth-dark leading-snug sm:leading-tight">
+                        歌声でつながる、<br class="sm:hidden">笑顔が咲く場所。<br>
+                        <span class="relative inline-block mt-1">
+                            <span class="relative z-10 text-earth-dark">羽村市から明るいハーモニー</span>
+                            <span class="absolute bottom-1 left-0 w-full h-3.5 bg-sunflower-main/70 -z-0 rounded-full"></span>
+                        </span>をお届けします
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-earth-main leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        「コールひまわり」は、東京都羽村市を中心に活動する女性合唱団です。太陽に向かって咲くひまわりのように、明るく開放的な雰囲気の中で、童謡・唱歌からポップス、本格的な合唱曲まで楽しく歌っています。
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#contact" class="w-full sm:w-auto text-center bg-gradient-to-r from-sunflower-bright to-sunflower-deep hover:from-sunflower-deep hover:to-sunflower-dark text-earth-dark font-bold text-base sm:text-lg px-8 py-4 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-music"></i>
+                            <span>無料見学・体験に申し込む</span>
+                        </a>
+                        <a href="#videos" class="w-full sm:w-auto text-center bg-white hover:bg-sunflower-light text-earth-dark border-2 border-sunflower-main font-bold text-base px-7 py-3.5 rounded-full transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-youtube text-red-500 text-lg"></i>
+                            <span>演奏動画・ギャラリーを見る</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 右カラム：メイン写真フレーム＆温かみのあるビジュアルカード -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md">
+                        <!-- 背景の装飾カード -->
+                        <div class="absolute inset-0 bg-sunflower-main rounded-3xl transform rotate-3 scale-105 opacity-60"></div>
+                        <div class="relative bg-white p-4 sm:p-5 rounded-3xl card-shadow border border-sunflower-soft">
+                            <!-- メイン写真枠（実際の集合写真URLに差し替え可能） -->
+                            <div class="rounded-2xl overflow-hidden bg-gradient-to-b from-sunflower-light via-cream to-leaf-light/50 relative">
+                                <div class="relative aspect-[4/3] w-full overflow-hidden bg-sunflower-light/60 group">
+                                    <!-- ★ 写真差し替え用：src="実際の写真URL" に変更するとそのまま表示されます -->
+                                    <img src="https://placehold.co/800x600/FFF8E1/6D4C41?text=Chorus+Himawari+Photo+%28800x600%29"
+                                         alt="コールひまわり 集合写真プレースホルダー"
+                                         onerror="this.src='https://placehold.co/800x600/FFF8E1/6D4C41?text=Chorus+Himawari'"
+                                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                    <!-- 写真枠バッジ -->
+                                    <div class="absolute top-3 left-3 bg-white/95 backdrop-blur-xs text-earth-dark text-xs font-bold px-3 py-1 rounded-full shadow-xs flex items-center gap-1.5 border border-sunflower-main">
+                                        <i class="fa-solid fa-camera text-sunflower-dark"></i>
+                                        <span>集合写真・ステージ風景枠</span>
+                                    </div>
+                                </div>
+
+                                <div class="p-4 text-center bg-white/95 border-t border-sunflower-soft">
+                                    <p class="font-serif font-bold text-earth-dark text-sm sm:text-base">
+                                        「声を合わせる喜びを、あなたの日常に」
+                                    </p>
+                                    <p class="text-xs text-earth-main mt-1">
+                                        30代〜70代まで幅広い世代のメンバーが和気あいあいと活動中！
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 合唱団について（About Us） ==================== -->
+    <section id="about" class="py-16 sm:py-24 bg-white relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- セクション見出し -->
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs sm:text-sm font-bold tracking-widest text-leaf-dark uppercase bg-leaf-light px-3.5 py-1 rounded-full">ABOUT US</span>
+                <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-earth-dark mt-3">
+                    「コールひまわり」について
+                </h2>
+                <div class="w-16 h-1.5 bg-sunflower-bright mx-auto mt-4 rounded-full"></div>
+                <p class="text-earth-main mt-5 text-sm sm:text-base leading-relaxed">
+                    緑と水の豊かな街・羽村市で誕生した女性合唱団です。<br class="hidden sm:inline">
+                    音楽を通じて地域の輪を広げ、心豊かな時間を共有しています。
+                </p>
+            </div>
+
+            <!-- 3つの魅力カード（各カードに写真枠を追加） -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                <!-- 魅力1 -->
+                <div class="bg-cream rounded-3xl overflow-hidden border border-sunflower-soft card-shadow hover:-translate-y-1 transition-transform flex flex-col">
+                    <!-- 写真枠 -->
+                    <div class="relative aspect-[16/10] w-full bg-sunflower-light overflow-hidden">
+                        <img src="https://placehold.co/640x400/FFECB3/6D4C41?text=Practice+Smile+Photo"
+                             alt="笑顔あふれる練習風景の写真枠"
+                             onerror="this.src='https://placehold.co/640x400/FFECB3/6D4C41?text=Photo+1'"
+                             class="w-full h-full object-cover">
+                        <span class="absolute bottom-2.5 right-2.5 bg-white/90 text-earth-dark text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-xs">
+                            <i class="fa-regular fa-image text-sunflower-dark mr-1"></i>練習風景イメージ
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-sunflower-main/40 text-sunflower-dark flex items-center justify-center text-lg flex-shrink-0">
+                                <i class="fa-solid fa-face-smile-beam"></i>
+                            </div>
+                            <h3 class="font-serif text-lg sm:text-xl font-bold text-earth-dark">
+                                ひまわりのように明るく温かい雰囲気
+                            </h3>
+                        </div>
+                        <p class="text-sm text-earth-main leading-relaxed">
+                            「楽しく歌うこと」が一番のモットー。練習の合間には笑い声が絶えず、初めての方でもすぐに打ち解けられるアットホームな合唱団です。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 魅力2 -->
+                <div class="bg-cream rounded-3xl overflow-hidden border border-sunflower-soft card-shadow hover:-translate-y-1 transition-transform flex flex-col">
+                    <!-- 写真枠 -->
+                    <div class="relative aspect-[16/10] w-full bg-leaf-light overflow-hidden">
+                        <img src="https://placehold.co/640x400/E8F5E9/2E7D32?text=Concert+Stage+Photo"
+                             alt="ステージ演奏・楽譜の写真枠"
+                             onerror="this.src='https://placehold.co/640x400/E8F5E9/2E7D32?text=Photo+2'"
+                             class="w-full h-full object-cover">
+                        <span class="absolute bottom-2.5 right-2.5 bg-white/90 text-earth-dark text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-xs">
+                            <i class="fa-regular fa-image text-leaf-dark mr-1"></i>ステージ演奏イメージ
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-leaf-light text-leaf-dark flex items-center justify-center text-lg flex-shrink-0">
+                                <i class="fa-solid fa-music"></i>
+                            </div>
+                            <h3 class="font-serif text-lg sm:text-xl font-bold text-earth-dark">
+                                幅広いジャンルの多彩なレパートリー
+                            </h3>
+                        </div>
+                        <p class="text-sm text-earth-main leading-relaxed">
+                            日本の美しい童謡・唱歌や叙情歌から、懐かしい昭和・平成ポップス、映画音楽、本格的な女声合唱組曲まで、心を込めて歌い上げています。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 魅力3 -->
+                <div class="bg-cream rounded-3xl overflow-hidden border border-sunflower-soft card-shadow hover:-translate-y-1 transition-transform flex flex-col">
+                    <!-- 写真枠 -->
+                    <div class="relative aspect-[16/10] w-full bg-sunflower-light overflow-hidden">
+                        <img src="https://placehold.co/640x400/FFF8E1/6D4C41?text=Piano+%26+Lesson+Photo"
+                             alt="ピアノ伴奏・発声練習の写真枠"
+                             onerror="this.src='https://placehold.co/640x400/FFF8E1/6D4C41?text=Photo+3'"
+                             class="w-full h-full object-cover">
+                        <span class="absolute bottom-2.5 right-2.5 bg-white/90 text-earth-dark text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-xs">
+                            <i class="fa-regular fa-image text-sunflower-dark mr-1"></i>レッスン風景イメージ
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-sunflower-main/40 text-sunflower-dark flex items-center justify-center text-lg flex-shrink-0">
+                                <i class="fa-solid fa-hands-holding-circle"></i>
+                            </div>
+                            <h3 class="font-serif text-lg sm:text-xl font-bold text-earth-dark">
+                                経験ゼロ・楽譜が読めなくても安心
+                            </h3>
+                        </div>
+                        <p class="text-sm text-earth-main leading-relaxed">
+                            発声の基礎から丁寧な指導を受けられるため、合唱未経験の方も安心です。仲間と一緒に少しずつ音を重ねるうちに、自然と美しいハーモニーが生まれます。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 指導者・パート紹介バナー（指導者・ピアノ写真枠付き） -->
+            <div class="mt-12 bg-gradient-to-r from-sunflower-light to-cream rounded-3xl p-6 sm:p-8 border border-sunflower-main/50 grid grid-cols-1 md:grid-cols-12 items-center gap-6">
+                <div class="md:col-span-4">
+                    <div class="aspect-[4/3] rounded-2xl overflow-hidden border-2 border-white shadow-sm bg-white relative">
+                        <img src="https://placehold.co/600x450/FFECB3/6D4C41?text=Conductor+%26+Pianist+Photo"
+                             alt="指揮者・ピアニスト写真枠"
+                             onerror="this.src='https://placehold.co/600x450/FFECB3/6D4C41?text=Instructor+Photo'"
+                             class="w-full h-full object-cover">
+                        <span class="absolute bottom-2 left-2 bg-earth-dark/80 text-white text-[11px] px-2.5 py-0.5 rounded-md">
+                            指揮者・ピアニスト紹介枠
+                        </span>
+                    </div>
+                </div>
+                <div class="md:col-span-8 space-y-3 text-center md:text-left">
+                    <div class="inline-flex items-center gap-2 text-xs font-bold text-earth-dark bg-white px-3 py-1 rounded-full shadow-xs">
+                        <i class="fa-solid fa-users text-sunflower-deep"></i>
+                        <span>パート構成：ソプラノ ／ メゾソプラノ ／ アルト</span>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-earth-dark">
+                        経験豊富な指揮者・ピアニストによる丁寧な指導
+                    </h3>
+                    <p class="text-sm sm:text-base text-earth-main">
+                        呼吸法や発声練習から始まり、曲の背景や歌詞の意味を大切にしながらレッスンを行っています。「声を出すことで心も体も元気になった！」という団員の声がたくさん届いています。
+                    </p>
+                    <div class="pt-1">
+                        <a href="#qa" class="inline-flex items-center gap-2 bg-white hover:bg-sunflower-main/20 text-earth-dark font-bold text-sm px-6 py-3 rounded-full border border-sunflower-deep transition-colors shadow-xs">
+                            <span>よくある質問を見る</span>
+                            <i class="fa-solid fa-arrow-right text-xs text-sunflower-dark"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ★ 新設：活動フォトギャラリー（Gallery） ==================== -->
+    <section id="gallery" class="py-16 sm:py-24 bg-cream border-t border-sunflower-soft relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs sm:text-sm font-bold tracking-widest text-earth-dark uppercase bg-sunflower-main/60 px-3.5 py-1 rounded-full">PHOTO GALLERY</span>
+                <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-earth-dark mt-3">
+                    活動フォトギャラリー
+                </h2>
+                <div class="w-16 h-1.5 bg-sunflower-bright mx-auto mt-4 rounded-full"></div>
+                <p class="text-earth-main mt-4 text-sm sm:text-base">
+                    日々の楽しい練習風景や、ゆとろぎでのステージ発表、地域イベントでの思い出の写真です。<br class="hidden sm:inline">
+                    写真をクリックすると大きくご覧いただけます。
+                </p>
+            </div>
+
+            <!-- 6枚の写真フレームグリッド（ポラロイド・アルバム風） -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- 写真枠 1 -->
+                <div class="gallery-card group bg-white p-3.5 pb-5 rounded-3xl border border-sunflower-soft card-shadow cursor-pointer transition-all hover:-translate-y-1.5"
+                     data-title="羽村市合唱祭 ステージ発表"
+                     data-caption="ゆとろぎ大ホールにて。お揃いのひまわり色のスカーフで心を込めて歌いました。"
+                     data-img="https://placehold.co/800x600/FFF8E1/6D4C41?text=Photo+01%3A+Hamura+Chorus+Festival">
+                    <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-sunflower-light">
+                        <img src="https://placehold.co/800x600/FFF8E1/6D4C41?text=Photo+01%3A+Hamura+Chorus+Festival"
+                             alt="羽村市合唱祭 ステージ発表"
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-earth-dark/0 group-hover:bg-earth-dark/20 transition-colors flex items-center justify-center">
+                            <span class="opacity-0 group-hover:opacity-100 bg-white/95 text-earth-dark text-xs font-bold px-3.5 py-2 rounded-full shadow-md transition-opacity">
+                                <i class="fa-solid fa-magnifying-glass-plus text-sunflower-dark mr-1"></i>拡大して見る
+                            </span>
+                        </div>
+                        <span class="absolute top-3 left-3 bg-sunflower-bright text-earth-dark text-xs font-bold px-2.5 py-0.5 rounded-full shadow-xs">
+                            ステージ
+                        </span>
+                    </div>
+                    <div class="mt-3.5 px-1.5">
+                        <h3 class="font-serif font-bold text-base text-earth-dark">羽村市合唱祭 ステージ発表</h3>
+                        <p class="text-xs text-earth-main mt-1 line-clamp-2">ゆとろぎ大ホールにて。お揃いのひまわり色のスカーフで心を込めて歌いました。</p>
+                    </div>
+                </div>
+
+                <!-- 写真枠 2 -->
+                <div class="gallery-card group bg-white p-3.5 pb-5 rounded-3xl border border-sunflower-soft card-shadow cursor-pointer transition-all hover:-translate-y-1.5"
+                     data-title="毎週水曜日の楽しい練習風景"
+                     data-caption="まずはしっかりストレッチと発声練習から。和やかな雰囲気で声を出しています。"
+                     data-img="https://placehold.co/800x600/FFECB3/6D4C41?text=Photo+02%3A+Wednesday+Practice">
+                    <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-sunflower-light">
+                        <img src="https://placehold.co/800x600/FFECB3/6D4C41?text=Photo+02%3A+Wednesday+Practice"
+                             alt="毎週水曜日の楽しい練習風景"
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-earth-dark/0 group-hover:bg-earth-dark/20 transition-colors flex items-center justify-center">
+                            <span class="opacity-0 group-hover:opacity-100 bg-white/95 text-earth-dark text-xs font-bold px-3.5 py-2 rounded-full shadow-md transition-opacity">
+                                <i class="fa-solid fa-magnifying-glass-plus text-sunflower-dark mr-1"></i>拡大して見る
+                            </span>
+                        </div>
+                        <span class="absolute top-3 left-3 bg-leaf-main text-white text-xs font-bold px-2.5 py-0.5 rounded-full shadow-xs">
+                            練習風景
+                        </span>
+                    </div>
+                    <div class="mt-3.5 px-1.5">
+                        <h3 class="font-serif font-bold text-base text-earth-dark">毎週水曜日の楽しい練習風景</h3>
+                        <p class="text-xs text-earth-main mt-1 line-clamp-2">まずはしっかりストレッチと発声練習から。和やかな雰囲気で声を出しています。</p>
+                    </div>
+                </div>
+
+                <!-- 写真枠 3 -->
+                <div class="gallery-card group bg-white p-3.5 pb-5 rounded-3xl border border-sunflower-soft card-shadow cursor-pointer transition-all hover:-translate-y-1.5"
+                     data-title="地域福祉施設でのふれあいコンサート"
+                     data-caption="懐かしい童謡や唱歌を会場の皆さまと一緒に合唱し、たくさんの笑顔に出会えました。"
+                     data-img="https://placehold.co/800x600/E8F5E9/2E7D32?text=Photo+03%3A+Community+Concert">
+                    <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-leaf-light">
+                        <img src="https://placehold.co/800x600/E8F5E9/2E7D32?text=Photo+03%3A+Community+Concert"
+                             alt="地域福祉施設でのふれあいコンサート"
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-earth-dark/0 group-hover:bg-earth-dark/20 transition-colors flex items-center justify-center">
+                            <span class="opacity-0 group-hover:opacity-100 bg-white/95 text-earth-dark text-xs font-bold px-3.5 py-2 rounded-full shadow-md transition-opacity">
+                                <i class="fa-solid fa-magnifying-glass-plus text-sunflower-dark mr-1"></i>拡大して見る
+                            </span>
+                        </div>
+                        <span class="absolute top-3 left-3 bg-sunflower-bright text-earth-dark text-xs font-bold px-2.5 py-0.5 rounded-full shadow-xs">
+                            地域交流
+                        </span>
+                    </div>
+                    <div class="mt-3.5 px-1.5">
+                        <h3 class="font-serif font-bold text-base text-earth-dark">地域福祉施設でのふれあいコンサート</h3>
+                        <p class="text-xs text-earth-main mt-1 line-clamp-2">懐かしい童謡や唱歌を会場の皆さまと一緒に合唱し、たくさんの笑顔に出会えました。</p>
+                    </div>
+                </div>
+
+                <!-- 写真枠 4 -->
+                <div class="gallery-card group bg-white p-3.5 pb-5 rounded-3xl border border-sunflower-soft card-shadow cursor-pointer transition-all hover:-translate-y-1.5"
+                     data-title="パート別音取り・アンサンブル練習"
+                     data-caption="ソプラノ・メゾ・アルトそれぞれの美しい響きを重ね合わせる大切な時間です。"
+                     data-img="https://placehold.co/800x600/FFF8E1/6D4C41?text=Photo+04%3A+Part+Practice">
+                    <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-sunflower-light">
+                        <img src="https://placehold.co/800x600/FFF8E1/6D4C41?text=Photo+04%3A+Part+Practice"
+                             alt="パート別音取り・アンサンブル練習"
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-earth-dark/0 group-hover:bg-earth-dark/20 transition-colors flex items-center justify-center">
+                            <span class="opacity-0 group-hover:opacity-100 bg-white/95 text-earth-dark text-xs font-bold px-3.5 py-2 rounded-full shadow-md transition-opacity">
+                                <i class="fa-solid fa-magnifying-glass-plus text-sunflower-dark mr-1"></i>拡大して見る
+                            </span>
+                        </div>
+                        <span class="absolute top-3 left-3 bg-leaf-main text-white text-xs font-bold px-2.5 py-0.5 rounded-full shadow-xs">
+                            パート練習
+                        </span>
+                    </div>
+                    <div class="mt-3.5 px-1.5">
+                        <h3 class="font-serif font-bold text-base text-earth-dark">パート別音取り・アンサンブル練習</h3>
+                        <p class="text-xs text-earth-main mt-1 line-clamp-2">ソプラノ・メゾ・アルトそれぞれの美しい響きを重ね合わせる大切な時間です。</p>
+                    </div>
+                </div>
+
+                <!-- 写真枠 5 -->
+                <div class="gallery-card group bg-white p-3.5 pb-5 rounded-3xl border border-sunflower-soft card-shadow cursor-pointer transition-all hover:-translate-y-1.5"
+                     data-title="演奏会後の記念集合写真"
+                     data-caption="本番を終えた達成感いっぱいの笑顔！ご家族やご友人もたくさん応援に駆けつけてくれました。"
+                     data-img="https://placehold.co/800x600/FFECB3/6D4C41?text=Photo+05%3A+Group+Memorial+Photo">
+                    <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-sunflower-light">
+                        <img src="https://placehold.co/800x600/FFECB3/6D4C41?text=Photo+05%3A+Group+Memorial+Photo"
+                             alt="演奏会後の記念集合写真"
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-earth-dark/0 group-hover:bg-earth-dark/20 transition-colors flex items-center justify-center">
+                            <span class="opacity-0 group-hover:opacity-100 bg-white/95 text-earth-dark text-xs font-bold px-3.5 py-2 rounded-full shadow-md transition-opacity">
+                                <i class="fa-solid fa-magnifying-glass-plus text-sunflower-dark mr-1"></i>拡大して見る
+                            </span>
+                        </div>
+                        <span class="absolute top-3 left-3 bg-sunflower-bright text-earth-dark text-xs font-bold px-2.5 py-0.5 rounded-full shadow-xs">
+                            記念写真
+                        </span>
+                    </div>
+                    <div class="mt-3.5 px-1.5">
+                        <h3 class="font-serif font-bold text-base text-earth-dark">演奏会後の記念集合写真</h3>
+                        <p class="text-xs text-earth-main mt-1 line-clamp-2">本番を終えた達成感いっぱいの笑顔！ご家族やご友人もたくさん応援に駆けつけてくれました。</p>
+                    </div>
+                </div>
+
+                <!-- 写真枠 6 -->
+                <div class="gallery-card group bg-white p-3.5 pb-5 rounded-3xl border border-sunflower-soft card-shadow cursor-pointer transition-all hover:-translate-y-1.5"
+                     data-title="茶話会・団員親睦イベント"
+                     data-caption="練習後のお茶会や季節の親睦会など、歌以外でも世代を超えて楽しく交流しています。"
+                     data-img="https://placehold.co/800x600/E8F5E9/2E7D32?text=Photo+06%3A+Tea+Time+%26+Friendship">
+                    <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-leaf-light">
+                        <img src="https://placehold.co/800x600/E8F5E9/2E7D32?text=Photo+06%3A+Tea+Time+%26+Friendship"
+                             alt="茶話会・団員親睦イベント"
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-earth-dark/0 group-hover:bg-earth-dark/20 transition-colors flex items-center justify-center">
+                            <span class="opacity-0 group-hover:opacity-100 bg-white/95 text-earth-dark text-xs font-bold px-3.5 py-2 rounded-full shadow-md transition-opacity">
+                                <i class="fa-solid fa-magnifying-glass-plus text-sunflower-dark mr-1"></i>拡大して見る
+                            </span>
+                        </div>
+                        <span class="absolute top-3 left-3 bg-leaf-main text-white text-xs font-bold px-2.5 py-0.5 rounded-full shadow-xs">
+                            親睦・交流
+                        </span>
+                    </div>
+                    <div class="mt-3.5 px-1.5">
+                        <h3 class="font-serif font-bold text-base text-earth-dark">茶話会・団員親睦イベント</h3>
+                        <p class="text-xs text-earth-main mt-1 line-clamp-2">練習後のお茶会や季節の親睦会など、歌以外でも世代を超えて楽しく交流しています。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ★ 新設：演奏動画・YouTube紹介（Videos） ==================== -->
+    <section id="videos" class="py-16 sm:py-24 bg-white border-t border-sunflower-soft relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold tracking-widest text-red-700 uppercase bg-red-50 border border-red-200 px-3.5 py-1 rounded-full">
+                    <i class="fa-brands fa-youtube text-red-600"></i> YOUTUBE VIDEOS
+                </span>
+                <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-earth-dark mt-3">
+                    演奏動画・YouTubeチャンネル
+                </h2>
+                <div class="w-16 h-1.5 bg-sunflower-bright mx-auto mt-4 rounded-full"></div>
+                <p class="text-earth-main mt-4 text-sm sm:text-base">
+                    コールひまわりの歌声やステージの様子を動画でお聴きいただけます。<br class="hidden sm:inline">
+                    見学前の雰囲気づくりにもぜひご覧ください♪
+                </p>
+            </div>
+
+            <!-- 2つのYouTube動画掲載カード枠 -->
+            <div id="video-cards-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- 動画カード 1 -->
+                <div class="bg-cream rounded-3xl p-5 sm:p-6 border border-sunflower-soft card-shadow flex flex-col">
+                    <!-- 16:9 レスポンシブYouTube埋め込み枠 -->
+                    <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-earth-dark shadow-inner border border-sunflower-main/50" id="video-slot-1">
+                        <!-- ★ YouTubeのURLを設定する場合は、下のiframeの src="" に埋め込みURL（https://www.youtube.com/embed/動画ID）を入れてください -->
+                        <iframe id="iframe-slot-1"
+                                class="hidden w-full h-full"
+                                src=""
+                                title="コールひまわり 演奏動画 1"
+                                frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen></iframe>
+
+                        <!-- URL未設定時に表示されるおしゃれな動画プレースホルダー -->
+                        <div id="placeholder-slot-1" class="w-full h-full bg-gradient-to-br from-sunflower-light via-sunflower-soft to-amber-200 flex flex-col items-center justify-center p-6 text-center">
+                            <div class="w-16 h-16 rounded-full bg-red-600 text-white flex items-center justify-center text-2xl shadow-lg mb-3">
+                                <i class="fa-solid fa-play ml-1"></i>
+                            </div>
+                            <p class="font-serif font-bold text-earth-dark text-base sm:text-lg">
+                                演奏動画 ① 掲載スペース（YouTube）
+                            </p>
+                            <p class="text-xs text-earth-main mt-1.5 max-w-xs">
+                                羽村市合唱祭・定期演奏会のステージ動画URLを貼るとここに動画が表示されます
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 flex items-start justify-between gap-3">
+                        <div>
+                            <span class="inline-block text-xs font-bold bg-sunflower-main/50 text-earth-dark px-2.5 py-0.5 rounded-md">ステージ映像</span>
+                            <h3 id="title-slot-1" class="font-serif text-lg sm:text-xl font-bold text-earth-dark mt-1.5">
+                                羽村市合唱祭 演奏ダイジェスト
+                            </h3>
+                            <p class="text-xs sm:text-sm text-earth-main mt-1">
+                                曲目：『花は咲く』『ふるさと』ほか／指揮・ピアノ伴奏付き合唱
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 動画カード 2 -->
+                <div class="bg-cream rounded-3xl p-5 sm:p-6 border border-sunflower-soft card-shadow flex flex-col">
+                    <!-- 16:9 レスポンシブYouTube埋め込み枠 -->
+                    <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-earth-dark shadow-inner border border-sunflower-main/50" id="video-slot-2">
+                        <!-- ★ YouTubeのURLを設定する場合は、下のiframeの src="" に埋め込みURL（https://www.youtube.com/embed/動画ID）を入れてください -->
+                        <iframe id="iframe-slot-2"
+                                class="hidden w-full h-full"
+                                src=""
+                                title="コールひまわり 演奏動画 2"
+                                frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen></iframe>
+
+                        <!-- URL未設定時に表示されるおしゃれな動画プレースホルダー -->
+                        <div id="placeholder-slot-2" class="w-full h-full bg-gradient-to-br from-leaf-light via-emerald-100 to-sunflower-light flex flex-col items-center justify-center p-6 text-center">
+                            <div class="w-16 h-16 rounded-full bg-red-600 text-white flex items-center justify-center text-2xl shadow-lg mb-3">
+                                <i class="fa-solid fa-play ml-1"></i>
+                            </div>
+                            <p class="font-serif font-bold text-earth-dark text-base sm:text-lg">
+                                演奏動画 ② 掲載スペース（YouTube）
+                            </p>
+                            <p class="text-xs text-earth-main mt-1.5 max-w-xs">
+                                練習風景やミニコンサートのYouTube動画URLを貼るとここに表示されます
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 flex items-start justify-between gap-3">
+                        <div>
+                            <span class="inline-block text-xs font-bold bg-leaf-light text-leaf-dark px-2.5 py-0.5 rounded-md">練習・ミニコンサート</span>
+                            <h3 id="title-slot-2" class="font-serif text-lg sm:text-xl font-bold text-earth-dark mt-1.5">
+                                練習風景＆ふれあいコンサート紹介
+                            </h3>
+                            <p class="text-xs sm:text-sm text-earth-main mt-1">
+                                普段の練習の明るい雰囲気やハーモニーの様子をご覧いただけます
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ★ 運営者・団員向け：YouTube動画URLをその場で貼って表示できる便利パネル -->
+            <div class="mt-10 bg-gradient-to-r from-sunflower-light via-cream to-sunflower-light rounded-3xl p-6 sm:p-8 border-2 border-dashed border-sunflower-deep">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <div class="inline-flex items-center gap-2 text-xs font-bold bg-white text-earth-dark px-3 py-1 rounded-full shadow-xs mb-2">
+                            <i class="fa-solid fa-wand-magic-sparkles text-sunflower-dark"></i>
+                            <span>YouTube動画URL 貼り付け・反映ツール</span>
+                        </div>
+                        <h3 class="font-serif text-lg sm:text-xl font-bold text-earth-dark">
+                            YouTubeのURLを貼って動画を反映・プレビューする
+                        </h3>
+                        <p class="text-xs sm:text-sm text-earth-main mt-1">
+                            YouTubeの共有URL（<code class="bg-white px-1.5 py-0.5 rounded text-earth-dark">https://youtu.be/...</code> や <code class="bg-white px-1.5 py-0.5 rounded text-earth-dark">https://www.youtube.com/watch?v=...</code>）を貼り付けてボタンを押すと、上の動画枠にすぐ反映されます。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                    <div class="md:col-span-3">
+                        <label for="target-video-slot" class="block text-xs font-bold text-earth-dark mb-1.5">反映先の動画枠</label>
+                        <select id="target-video-slot" class="w-full px-3.5 py-3 rounded-xl border border-sunflower-main bg-white text-sm font-bold text-earth-dark focus:outline-none focus:ring-2 focus:ring-sunflower-bright">
+                            <option value="1">演奏動画 ①（左側）に反映</option>
+                            <option value="2">演奏動画 ②（右側）に反映</option>
+                            <option value="new">新しい動画カードを追加</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-4">
+                        <label for="youtube-url-input" class="block text-xs font-bold text-earth-dark mb-1.5">YouTube動画のURL</label>
+                        <input type="url" id="youtube-url-input" placeholder="https://www.youtube.com/watch?v=..."
+                               class="w-full px-4 py-3 rounded-xl border border-sunflower-main bg-white text-sm text-earth-dark focus:outline-none focus:ring-2 focus:ring-sunflower-bright">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label for="youtube-title-input" class="block text-xs font-bold text-earth-dark mb-1.5">動画のタイトル（任意）</label>
+                        <input type="text" id="youtube-title-input" placeholder="例：定期演奏会『翼をください』"
+                               class="w-full px-4 py-3 rounded-xl border border-sunflower-main bg-white text-sm text-earth-dark focus:outline-none focus:ring-2 focus:ring-sunflower-bright">
+                    </div>
+                    <div class="md:col-span-2">
+                        <button type="button" id="apply-youtube-btn"
+                                class="w-full bg-gradient-to-r from-sunflower-bright to-sunflower-deep hover:from-sunflower-deep hover:to-sunflower-dark text-earth-dark font-bold text-sm py-3 px-4 rounded-xl shadow-md transition-all flex items-center justify-center gap-1.5">
+                            <i class="fa-brands fa-youtube text-red-600 text-base"></i>
+                            <span>動画を反映</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ステータス＆埋め込みコード確認メッセージ -->
+                <div id="youtube-feedback" class="hidden mt-4 p-3.5 rounded-xl bg-white border border-sunflower-main text-xs sm:text-sm text-earth-dark">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 練習案内・スケジュール（Schedule & Access） ==================== -->
+    <section id="schedule" class="py-16 sm:py-24 bg-sunflower-light/50 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs sm:text-sm font-bold tracking-widest text-earth-dark uppercase bg-sunflower-main/60 px-3.5 py-1 rounded-full">SCHEDULE & ACCESS</span>
+                <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-earth-dark mt-3">
+                    練習案内・スケジュール
+                </h2>
+                <div class="w-16 h-1.5 bg-sunflower-bright mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                <!-- 左：練習日時・団費テーブル -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 card-shadow border border-sunflower-soft flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-10 h-10 rounded-full bg-sunflower-bright text-earth-dark flex items-center justify-center font-bold">
+                                <i class="fa-regular fa-calendar-days"></i>
+                            </div>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-earth-dark">練習日程・団費のご案内</h3>
+                        </div>
+
+                        <dl class="divide-y divide-sunflower-soft text-sm sm:text-base">
+                            <div class="py-4 sm:grid sm:grid-cols-3 sm:gap-4">
+                                <dt class="font-bold text-earth-dark flex items-center gap-2">
+                                    <i class="fa-solid fa-clock text-sunflower-deep"></i> 練習日
+                                </dt>
+                                <dd class="mt-1 sm:mt-0 sm:col-span-2 text-earth-main font-medium">
+                                    毎週 水曜日（月3〜4回）<br>
+                                    <span class="text-xs text-earth-main/80">※祝日や会場都合により変更になる場合があります</span>
+                                </dd>
+                            </div>
+
+                            <div class="py-4 sm:grid sm:grid-cols-3 sm:gap-4">
+                                <dt class="font-bold text-earth-dark flex items-center gap-2">
+                                    <i class="fa-solid fa-hourglass-half text-sunflower-deep"></i> 練習時間
+                                </dt>
+                                <dd class="mt-1 sm:mt-0 sm:col-span-2 text-earth-main font-bold">
+                                    午前 10:00 〜 12:00（2時間）
+                                </dd>
+                            </div>
+
+                            <div class="py-4 sm:grid sm:grid-cols-3 sm:gap-4">
+                                <dt class="font-bold text-earth-dark flex items-center gap-2">
+                                    <i class="fa-solid fa-yen-sign text-sunflower-deep"></i> 団費・入会金
+                                </dt>
+                                <dd class="mt-1 sm:mt-0 sm:col-span-2 text-earth-main">
+                                    <span class="font-bold text-earth-dark">団費：月額 3,000円</span> ／ 入会金：1,000円<br>
+                                    <span class="text-xs text-earth-main/80">※楽譜代・演奏会参加費は別途実費となります</span>
+                                </dd>
+                            </div>
+
+                            <div class="py-4 sm:grid sm:grid-cols-3 sm:gap-4">
+                                <dt class="font-bold text-earth-dark flex items-center gap-2">
+                                    <i class="fa-solid fa-bag-shopping text-sunflower-deep"></i> 持ち物
+                                </dt>
+                                <dd class="mt-1 sm:mt-0 sm:col-span-2 text-earth-main">
+                                    筆記用具、飲み物（お水・お茶など）<br>
+                                    <span class="text-xs text-leaf-dark font-bold">※見学時の楽譜はこちらでご用意いたします！</span>
+                                </dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <!-- 直近の練習予定ボックス -->
+                    <div class="mt-6 bg-cream rounded-2xl p-4 border border-sunflower-main/50">
+                        <p class="text-xs font-bold text-sunflower-dark mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-bullhorn"></i> 今月の見学可能日（お気軽にどうぞ！）
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-xs sm:text-sm font-bold text-earth-dark">
+                            <span class="bg-white px-3 py-1.5 rounded-lg border border-sunflower-soft shadow-xs">第1水曜 10:00〜</span>
+                            <span class="bg-white px-3 py-1.5 rounded-lg border border-sunflower-soft shadow-xs">第2水曜 10:00〜</span>
+                            <span class="bg-white px-3 py-1.5 rounded-lg border border-sunflower-soft shadow-xs">第3水曜 10:00〜</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右：練習場所・アクセス -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 card-shadow border border-sunflower-soft flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-10 h-10 rounded-full bg-leaf-main text-white flex items-center justify-center font-bold">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-earth-dark">主な練習会場・アクセス</h3>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="bg-leaf-light/50 rounded-2xl p-5 border border-leaf-main/20">
+                                <span class="inline-block text-xs font-bold bg-leaf-main text-white px-2.5 py-0.5 rounded-md mb-2">メイン会場</span>
+                                <h4 class="font-serif text-lg font-bold text-earth-dark">
+                                    羽村市生涯学習センター ゆとろぎ
+                                </h4>
+                                <p class="text-xs sm:text-sm text-earth-main mt-1">
+                                    〒205-0003 東京都羽村市緑ヶ丘1-11-5（音楽室・講座室など）
+                                </p>
+                                <ul class="mt-3 space-y-1.5 text-xs sm:text-sm text-earth-main">
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-train text-leaf-dark mt-1"></i>
+                                        <span>JR青梅線「羽村駅」東口より徒歩約8分</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-bus text-leaf-dark mt-1"></i>
+                                        <span>コミュニティバス「はむらん」ゆとろぎ下車すぐ</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-car text-leaf-dark mt-1"></i>
+                                        <span>施設駐車場あり（お車でのご来場も安心です）</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-cream rounded-2xl p-4 border border-sunflower-soft">
+                                <h4 class="font-bold text-sm text-earth-dark flex items-center gap-2">
+                                    <i class="fa-solid fa-building text-sunflower-deep"></i>
+                                    サブ会場：羽村市内コミュニティセンター
+                                </h4>
+                                <p class="text-xs sm:text-sm text-earth-main mt-1">
+                                    西コミュニティセンター・東コミュニティセンター等を利用する場合もございます。見学お申し込み時に当日の会場をご案内いたします。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-sunflower-soft flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <span class="text-xs sm:text-sm text-earth-main font-medium">まずは雰囲気を見に来ませんか？</span>
+                        <a href="#contact" class="w-full sm:w-auto text-center bg-sunflower-main hover:bg-sunflower-bright text-earth-dark font-bold text-sm px-5 py-2.5 rounded-full transition-colors">
+                            見学予約フォームへ <i class="fa-solid fa-chevron-right ml-1 text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 演奏会・活動実績（Concerts & News） ==================== -->
+    <section id="concerts" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+            <!-- 3つの活動カード（各カードに写真枠を追加） -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                <!-- 活動1 -->
+                <article class="bg-cream rounded-3xl overflow-hidden border border-sunflower-soft card-shadow flex flex-col">
+                    <!-- 写真挿入枠 -->
+                    <div class="relative aspect-[16/10] w-full bg-sunflower-light overflow-hidden">
+                        <img src="https://placehold.co/640x400/FFD54F/3E2723?text=Hamura+City+Chorus+Festival"
+                             alt="羽村市合唱祭への出演写真枠"
+                             class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 bg-white/95 text-earth-dark text-xs font-bold px-3 py-1 rounded-full shadow-xs">毎年秋開催</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <p class="text-xs font-bold text-sunflower-dark">羽村市文化祭</p>
+                            <h3 class="font-serif text-xl font-bold text-earth-dark mt-0.5 mb-3">羽村市合唱祭への出演</h3>
+                            <p class="text-sm text-earth-main leading-relaxed">
+                                ゆとろぎ大ホールにて開催される「羽村市合唱祭」に毎年出演しています。市内の他の合唱団との交流や合同合唱など、音楽の喜びを分かち合う大切なステージです。
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-sunflower-soft text-xs font-bold text-sunflower-dark">
+                            ♪ 主な演奏曲：『花は咲く』『ふるさと』『翼をください』ほか
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 活動2 -->
+                <article class="bg-cream rounded-3xl overflow-hidden border border-sunflower-soft card-shadow flex flex-col">
+                    <!-- 写真挿入枠 -->
+                    <div class="relative aspect-[16/10] w-full bg-leaf-light overflow-hidden">
+                        <img src="https://placehold.co/640x400/A5D6A7/1B5E20?text=Fureai+Mini+Concert"
+                             alt="福祉施設・地域イベントでの訪問演奏写真枠"
+                             class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 bg-white/95 text-leaf-dark text-xs font-bold px-3 py-1 rounded-full shadow-xs">地域交流</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <p class="text-xs font-bold text-leaf-dark">ふれあいコンサート</p>
+                            <h3 class="font-serif text-xl font-bold text-earth-dark mt-0.5 mb-3">福祉施設・地域イベントでの訪問演奏</h3>
+                            <p class="text-sm text-earth-main leading-relaxed">
+                                羽村市内の高齢者福祉施設や地域のお祭りなどでミニコンサートを開催。会場の皆さまと一緒に懐かしい童謡や唱歌を口ずさむ、心温まるひとときをお届けしています。
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-sunflower-soft text-xs font-bold text-leaf-dark">
+                            ♪ 演奏のご依頼も随時受け付けております
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 活動3 -->
+                <article class="bg-cream rounded-3xl overflow-hidden border border-sunflower-soft card-shadow flex flex-col">
+                    <!-- 写真挿入枠 -->
+                    <div class="relative aspect-[16/10] w-full bg-amber-100 overflow-hidden">
+                        <img src="https://placehold.co/640x400/FFE082/3E2723?text=Regular+%26+Joint+Concert"
+                             alt="定期演奏会・ジョイントコンサート写真枠"
+                             class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 bg-white/95 text-earth-dark text-xs font-bold px-3 py-1 rounded-full shadow-xs">記念ステージ</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <p class="text-xs font-bold text-amber-700">サマー＆オータム</p>
+                            <h3 class="font-serif text-xl font-bold text-earth-dark mt-0.5 mb-3">定期演奏会・ジョイントコンサート</h3>
+                            <p class="text-sm text-earth-main leading-relaxed">
+                                日頃の練習の集大成として、定期演奏会や近隣合唱団とのジョイントコンサートを開催。お揃いのひまわりカラーの衣装で、華やかで生き生きとしたステージを披露します。
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-sunflower-soft text-xs font-bold text-sunflower-dark">
+                            ♪ ご家族やご友人も入場無料でご招待しています
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== よくある質問（Q&A） ==================== -->
+    <section id="qa" class="py-16 sm:py-24 bg-cream border-t border-sunflower-soft">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs sm:text-sm font-bold tracking-widest text-earth-dark uppercase bg-sunflower-main/60 px-3.5 py-1 rounded-full">Q & A</span>
+                <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-earth-dark mt-3">
+                    よくある質問
+                </h2>
+                <div class="w-16 h-1.5 bg-sunflower-bright mx-auto mt-4 rounded-full"></div>
+                <p class="text-earth-main mt-4 text-sm sm:text-base">
+                    見学や入団をご検討中の方からよく寄せられるご質問をまとめました。
+                </p>
+            </div>
+
+            <!-- アコーディオンリスト -->
+            <div class="space-y-4" id="qa-accordion">
+                <!-- Q1 -->
+                <div class="accordion-item active bg-white rounded-2xl border border-sunflower-soft shadow-xs overflow-hidden">
+                    <button type="button" class="accordion-header w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-sunflower-light/40 transition-colors focus:outline-none">
+                        <div class="flex items-center gap-3.5">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-sunflower-bright text-earth-dark font-serif font-bold flex items-center justify-center">Q</span>
+                            <span class="font-bold text-base sm:text-lg text-earth-dark">楽譜が読めなくても、合唱が初めてでも大丈夫ですか？</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down accordion-icon text-sunflower-dark transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6 pb-5 pt-1">
+                        <div class="flex items-start gap-3.5 pt-3 border-t border-sunflower-light">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-leaf-main text-white font-serif font-bold flex items-center justify-center">A</span>
+                            <p class="text-sm sm:text-base text-earth-main leading-relaxed">
+                                <strong>はい、まったく問題ありません！</strong>現在の団員の中にも「大人になってから初めて合唱を始めた」「楽譜を読むのが苦手だった」というメンバーがたくさんいます。練習では音取り（メロディの確認）から丁寧に行いますので、周りの声を聞きながら安心して歌っていただけます。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="accordion-item bg-white rounded-2xl border border-sunflower-soft shadow-xs overflow-hidden">
+                    <button type="button" class="accordion-header w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-sunflower-light/40 transition-colors focus:outline-none">
+                        <div class="flex items-center gap-3.5">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-sunflower-bright text-earth-dark font-serif font-bold flex items-center justify-center">Q</span>
+                            <span class="font-bold text-base sm:text-lg text-earth-dark">年齢制限や居住地の制限はありますか？</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down accordion-icon text-sunflower-dark transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6 pb-5 pt-1">
+                        <div class="flex items-start gap-3.5 pt-3 border-t border-sunflower-light">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-leaf-main text-white font-serif font-bold flex items-center justify-center">A</span>
+                            <p class="text-sm sm:text-base text-earth-main leading-relaxed">
+                                歌がお好きな女性であれば、<strong>年齢制限はございません。</strong>現在は30代〜70代まで幅広い世代が世代を超えて仲良く活動しています。また、羽村市内にお住まいの方はもちろん、福生市・青梅市・瑞穂町など近隣市町から通われている団員も在籍しています。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="accordion-item bg-white rounded-2xl border border-sunflower-soft shadow-xs overflow-hidden">
+                    <button type="button" class="accordion-header w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-sunflower-light/40 transition-colors focus:outline-none">
+                        <div class="flex items-center gap-3.5">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-sunflower-bright text-earth-dark font-serif font-bold flex items-center justify-center">Q</span>
+                            <span class="font-bold text-base sm:text-lg text-earth-dark">入団前に見学や体験レッスンをすることはできますか？</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down accordion-icon text-sunflower-dark transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6 pb-5 pt-1">
+                        <div class="flex items-start gap-3.5 pt-3 border-t border-sunflower-light">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-leaf-main text-white font-serif font-bold flex items-center justify-center">A</span>
+                            <p class="text-sm sm:text-base text-earth-main leading-relaxed">
+                                <strong>はい、いつでも無料でご見学・体験いただけます！</strong>実際の練習風景をご覧いただいたり、一緒に発声練習や曲の練習にご参加いただけます（2回まで無料体験可能）。下記のお問い合わせフォームまたはお電話にてお気軽にお申し込みください。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="accordion-item bg-white rounded-2xl border border-sunflower-soft shadow-xs overflow-hidden">
+                    <button type="button" class="accordion-header w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-sunflower-light/40 transition-colors focus:outline-none">
+                        <div class="flex items-center gap-3.5">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-sunflower-bright text-earth-dark font-serif font-bold flex items-center justify-center">Q</span>
+                            <span class="font-bold text-base sm:text-lg text-earth-dark">どのような曲を歌っていますか？</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down accordion-icon text-sunflower-dark transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6 pb-5 pt-1">
+                        <div class="flex items-start gap-3.5 pt-3 border-t border-sunflower-light">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-leaf-main text-white font-serif font-bold flex items-center justify-center">A</span>
+                            <p class="text-sm sm:text-base text-earth-main leading-relaxed">
+                                四季の童謡・唱歌、なじみ深い歌謡曲・ポップス（『見上げてごらん夜の星を』『糸』『時代』など）から、美しい女声合唱組曲まで幅広く歌っています。「この曲を歌ってみたい！」という団員からのリクエストも取り入れています。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q5 -->
+                <div class="accordion-item bg-white rounded-2xl border border-sunflower-soft shadow-xs overflow-hidden">
+                    <button type="button" class="accordion-header w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-sunflower-light/40 transition-colors focus:outline-none">
+                        <div class="flex items-center gap-3.5">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-sunflower-bright text-earth-dark font-serif font-bold flex items-center justify-center">Q</span>
+                            <span class="font-bold text-base sm:text-lg text-earth-dark">パート分け（ソプラノ・アルトなど）はどのように決まりますか？</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down accordion-icon text-sunflower-dark transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6 pb-5 pt-1">
+                        <div class="flex items-start gap-3.5 pt-3 border-t border-sunflower-light">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-leaf-main text-white font-serif font-bold flex items-center justify-center">A</span>
+                            <p class="text-sm sm:text-base text-earth-main leading-relaxed">
+                                ご本人のご希望や声質・音域を指導者が優しく確認したうえで、一番無理なく心地よく声が出せるパートをご提案いたします。途中でパートを変更することも可能ですのでご安心ください。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== お問い合わせ・見学申し込みフォーム（Contact） ==================== -->
+    <section id="contact" class="py-16 sm:py-24 bg-gradient-to-b from-sunflower-light/70 to-sunflower-soft/60 relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs sm:text-sm font-bold tracking-widest text-leaf-dark uppercase bg-white px-3.5 py-1 rounded-full shadow-xs">CONTACT</span>
+                <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-earth-dark mt-3">
+                    見学申し込み・お問い合わせ
+                </h2>
+                <div class="w-16 h-1.5 bg-sunflower-bright mx-auto mt-4 rounded-full"></div>
+                <p class="text-earth-main mt-4 text-sm sm:text-base">
+                    見学・体験のご希望や、演奏のご依頼、ご質問などお気軽にお問い合わせください。<br>
+                    お電話または下記フォームより受け付けております。
+                </p>
+            </div>
+
+            <!-- 電話でのお問い合わせ案内カード -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 mb-8 border-2 border-sunflower-main card-shadow flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-4 text-center md:text-left flex-col sm:flex-row">
+                    <div class="w-14 h-14 rounded-full bg-sunflower-light text-sunflower-dark flex items-center justify-center text-2xl flex-shrink-0">
+                        <i class="fa-solid fa-phone-volume"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-leaf-dark bg-leaf-light px-2.5 py-0.5 rounded-full">お電話でのお問い合わせ</span>
+                        <h3 class="font-bold text-earth-dark text-base sm:text-lg mt-1">コールひまわり 事務局（担当：佐藤）</h3>
+                        <p class="text-xs sm:text-sm text-earth-main">受付時間：平日・土曜 9:00〜18:00（※練習中など出られない場合は折り返しいたします）</p>
+                    </div>
+                </div>
+                <div class="text-center md:text-right flex-shrink-0">
+                    <a href="tel:042-555-0192" class="inline-flex items-center gap-2 font-serif text-2xl sm:text-3xl font-bold text-earth-dark hover:text-sunflower-dark transition-colors">
+                        <i class="fa-solid fa-phone text-sunflower-deep text-xl"></i>
+                        <span>042-555-0192</span>
+                    </a>
+                    <p class="text-xs text-earth-main mt-1">タップして発信できます（サンプル番号）</p>
+                </div>
+            </div>
+
+            <!-- Webお問い合わせフォーム -->
+            <div class="bg-white rounded-3xl p-6 sm:p-10 card-shadow border border-sunflower-soft">
+                <form id="contact-form" class="space-y-6" novalidate>
+                    <!-- ご希望内容（ラジオボタンカード） -->
+                    <div>
+                        <label class="block text-sm font-bold text-earth-dark mb-3">
+                            お問い合わせ種別 <span class="bg-red-500 text-white text-xs px-2 py-0.5 rounded-md ml-1">必須</span>
+                        </label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="inquiry_type" value="見学・体験の申し込み" class="peer sr-only" checked>
+                                <div class="text-center p-3 rounded-xl border-2 border-sunflower-soft peer-checked:border-sunflower-deep peer-checked:bg-sunflower-light font-bold text-xs sm:text-sm text-earth-dark transition-all">
+                                    <i class="fa-solid fa-music block text-sunflower-dark mb-1 text-base"></i>
+                                    見学・体験希望
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="inquiry_type" value="入団について" class="peer sr-only">
+                                <div class="text-center p-3 rounded-xl border-2 border-sunflower-soft peer-checked:border-sunflower-deep peer-checked:bg-sunflower-light font-bold text-xs sm:text-sm text-earth-dark transition-all">
+                                    <i class="fa-solid fa-user-plus block text-sunflower-dark mb-1 text-base"></i>
+                                    入団について
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="inquiry_type" value="演奏・出演のご依頼" class="peer sr-only">
+                                <div class="text-center p-3 rounded-xl border-2 border-sunflower-soft peer-checked:border-sunflower-deep peer-checked:bg-sunflower-light font-bold text-xs sm:text-sm text-earth-dark transition-all">
+                                    <i class="fa-solid fa-microphone block text-sunflower-dark mb-1 text-base"></i>
+                                    演奏のご依頼
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="inquiry_type" value="その他のお問い合わせ" class="peer sr-only">
+                                <div class="text-center p-3 rounded-xl border-2 border-sunflower-soft peer-checked:border-sunflower-deep peer-checked:bg-sunflower-light font-bold text-xs sm:text-sm text-earth-dark transition-all">
+                                    <i class="fa-regular fa-comment-dots block text-sunflower-dark mb-1 text-base"></i>
+                                    その他・ご質問
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- お名前 & ふりがな -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-sm font-bold text-earth-dark mb-2">
+                                お名前 <span class="bg-red-500 text-white text-xs px-2 py-0.5 rounded-md ml-1">必須</span>
+                            </label>
+                            <input type="text" id="name" name="name" required placeholder="例：羽村 花子"
+                                class="w-full px-4 py-3.5 rounded-xl border border-sunflower-main/70 bg-cream/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sunflower-bright text-earth-dark placeholder-earth-main/40 transition-all">
+                            <p id="error-name" class="hidden text-xs text-red-600 font-bold mt-1.5">※お名前を入力してください</p>
+                        </div>
+
+                        <div>
+                            <label for="furigana" class="block text-sm font-bold text-earth-dark mb-2">
+                                ふりがな <span class="bg-earth-main/20 text-earth-dark text-xs px-2 py-0.5 rounded-md ml-1">任意</span>
+                            </label>
+                            <input type="text" id="furigana" name="furigana" placeholder="例：はむら はなこ"
+                                class="w-full px-4 py-3.5 rounded-xl border border-sunflower-main/70 bg-cream/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sunflower-bright text-earth-dark placeholder-earth-main/40 transition-all">
+                        </div>
+                    </div>
+
+                    <!-- 電話番号 & メールアドレス -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="phone" class="block text-sm font-bold text-earth-dark mb-2">
+                                お電話番号 <span class="bg-red-500 text-white text-xs px-2 py-0.5 rounded-md ml-1">必須</span>
+                            </label>
+                            <input type="tel" id="phone" name="phone" required placeholder="例：090-1234-5678 / 042-555-xxxx"
+                                class="w-full px-4 py-3.5 rounded-xl border border-sunflower-main/70 bg-cream/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sunflower-bright text-earth-dark placeholder-earth-main/40 transition-all">
+                            <p class="text-xs text-earth-main mt-1">※日程調整や急な会場変更のご連絡に使用いたします</p>
+                            <p id="error-phone" class="hidden text-xs text-red-600 font-bold mt-1">※お電話番号を入力してください</p>
+                        </div>
+
+                        <div>
+                            <label for="email" class="block text-sm font-bold text-earth-dark mb-2">
+                                メールアドレス <span class="bg-red-500 text-white text-xs px-2 py-0.5 rounded-md ml-1">必須</span>
+                            </label>
+                            <input type="email" id="email" name="email" required placeholder="例：himawari@example.com"
+                                class="w-full px-4 py-3.5 rounded-xl border border-sunflower-main/70 bg-cream/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sunflower-bright text-earth-dark placeholder-earth-main/40 transition-all">
+                            <p id="error-email" class="hidden text-xs text-red-600 font-bold mt-1.5">※正しいメールアドレスを入力してください</p>
+                        </div>
+                    </div>
+
+                    <!-- メッセージ欄 -->
+                    <div>
+                        <label for="message" class="block text-sm font-bold text-earth-dark mb-2">
+                            ご希望の日程・メッセージ <span class="bg-earth-main/20 text-earth-dark text-xs px-2 py-0.5 rounded-md ml-1">任意</span>
+                        </label>
+                        <textarea id="message" name="message" rows="4" placeholder="見学をご希望の曜日・お日にちや、合唱経験の有無、ご質問など自由にご記入ください。"
+                            class="w-full px-4 py-3.5 rounded-xl border border-sunflower-main/70 bg-cream/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sunflower-bright text-earth-dark placeholder-earth-main/40 transition-all"></textarea>
+                    </div>
+
+                    <!-- 送信ボタン -->
+                    <div class="pt-2 text-center">
+                        <button type="submit" class="w-full sm:w-auto min-w-[280px] bg-gradient-to-r from-sunflower-bright to-sunflower-deep hover:from-sunflower-deep hover:to-sunflower-dark text-earth-dark font-bold text-base sm:text-lg px-10 py-4 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 inline-flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>この内容で送信する</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- 送信完了メッセージ表示エリア（初期は非表示） -->
+                <div id="form-success" class="hidden text-center py-8 space-y-5">
+                    <div class="w-20 h-20 rounded-full bg-leaf-light text-leaf-dark mx-auto flex items-center justify-center text-4xl shadow-inner">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-earth-dark">
+                        お問い合わせありがとうございます！
+                    </h3>
+                    <p class="text-sm sm:text-base text-earth-main max-w-lg mx-auto leading-relaxed">
+                        以下の内容でお問い合わせを受け付けました。<br>
+                        担当者より2〜3日以内に、お電話またはメールにてご連絡いたします。
+                    </p>
+                    <div id="submitted-summary" class="max-w-md mx-auto bg-cream rounded-2xl p-5 border border-sunflower-main text-left text-xs sm:text-sm space-y-2 text-earth-dark">
+                        <!-- JSで入力内容を反映 -->
+                    </div>
+                    <div class="pt-3">
+                        <button type="button" id="reset-form-btn" class="bg-white hover:bg-sunflower-light text-earth-dark font-bold text-sm px-6 py-3 rounded-full border border-sunflower-deep transition-colors">
+                            新しいお問い合わせを送る
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== フッター ==================== -->
+    <footer class="bg-earth-dark text-cream pt-12 pb-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8 pb-8 border-b border-white/15">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-sunflower-bright flex items-center justify-center text-earth-dark text-xl">
+                        <i class="fa-solid fa-sun"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-sunflower-main font-bold">東京都羽村市</p>
+                        <p class="font-serif text-lg sm:text-xl font-bold tracking-wide">女性合唱団 コールひまわり</p>
+                    </div>
+                </div>
+
+                <nav class="flex flex-wrap justify-center gap-5 sm:gap-7 text-xs sm:text-sm text-cream/85">
+                    <a href="#about" class="hover:text-sunflower-main transition-colors">合唱団について</a>
+                    <a href="#gallery" class="hover:text-sunflower-main transition-colors">フォトギャラリー</a>
+                    <a href="#videos" class="hover:text-sunflower-main transition-colors">演奏動画</a>
+                    <a href="#schedule" class="hover:text-sunflower-main transition-colors">練習案内</a>
+                    <a href="#concerts" class="hover:text-sunflower-main transition-colors">演奏会・活動</a>
+                    <a href="#qa" class="hover:text-sunflower-main transition-colors">よくある質問</a>
+                    <a href="#contact" class="hover:text-sunflower-main transition-colors">お問い合わせ</a>
+                </nav>
+            </div>
+
+            <div class="mt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-cream/70">
+                <p>活動拠点：羽村市生涯学習センター ゆとろぎ ほか（東京都羽村市）</p>
+                <p>&copy; <span id="current-year"></span> 羽村市女性合唱団 コールひまわり All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== フォトギャラリー拡大表示モーダル ==================== -->
+    <div id="photo-modal" class="fixed inset-0 z-50 hidden bg-earth-dark/80 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border-2 border-sunflower-main relative animate-fade-in">
+            <button type="button" id="close-modal-btn" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white/95 hover:bg-sunflower-bright text-earth-dark shadow-md flex items-center justify-center transition-colors" aria-label="閉じる">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <div class="bg-sunflower-light aspect-[4/3] max-h-[65vh] w-full flex items-center justify-center overflow-hidden">
+                <img id="modal-image" src="" alt="拡大写真" class="w-full h-full object-contain">
+            </div>
+            <div class="p-5 sm:p-6 bg-white">
+                <h3 id="modal-title" class="font-serif text-lg sm:text-xl font-bold text-earth-dark"></h3>
+                <p id="modal-caption" class="text-sm text-earth-main mt-1.5"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JavaScript ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+// ... existing code ... -->
+            if (resetFormBtn) {
+                resetFormBtn.addEventListener('click', () => {
+                    contactForm.reset();
+                    formSuccess.classList.add('hidden');
+                    contactForm.classList.remove('hidden');
+                });
+            }
+
+            // 6. フォトギャラリー拡大モーダルの制御
+            const photoModal = document.getElementById('photo-modal');
+            const modalImage = document.getElementById('modal-image');
+            const modalTitle = document.getElementById('modal-title');
+            const modalCaption = document.getElementById('modal-caption');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const galleryCards = document.querySelectorAll('.gallery-card');
+
+            galleryCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const imgUrl = card.getAttribute('data-img');
+                    const title = card.getAttribute('data-title');
+                    const caption = card.getAttribute('data-caption');
+
+                    modalImage.src = imgUrl;
+                    modalTitle.textContent = title;
+                    modalCaption.textContent = caption;
+                    photoModal.classList.remove('hidden');
+                });
+            });
+
+            const closePhotoModal = () => {
+                photoModal.classList.add('hidden');
+                modalImage.src = '';
+            };
+
+            if (closeModalBtn) {
+                closeModalBtn.addEventListener('click', closePhotoModal);
+            }
+            if (photoModal) {
+                photoModal.addEventListener('click', (e) => {
+                    if (e.target === photoModal) closePhotoModal();
+                });
+            }
+
+            // 7. YouTube動画URLの解析＆埋め込み反映機能
+            const applyYoutubeBtn = document.getElementById('apply-youtube-btn');
+            const youtubeUrlInput = document.getElementById('youtube-url-input');
+            const youtubeTitleInput = document.getElementById('youtube-title-input');
+            const targetVideoSlot = document.getElementById('target-video-slot');
+            const youtubeFeedback = document.getElementById('youtube-feedback');
+            const videoCardsGrid = document.getElementById('video-cards-grid');
+
+            // 様々な形式のYouTube URLから動画ID（11文字）を抽出する関数
+            function extractYouTubeId(url) {
+                if (!url) return null;
+                const trimmed = url.trim();
+                // 11文字のIDが直接入力された場合にも対応
+                if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) {
+                    return trimmed;
+                }
+                const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+                const match = trimmed.match(regExp);
+                return match ? match[1] : null;
+            }
+
+            if (applyYoutubeBtn) {
+                applyYoutubeBtn.addEventListener('click', () => {
+                    const rawUrl = youtubeUrlInput.value;
+                    const videoId = extractYouTubeId(rawUrl);
+                    const customTitle = youtubeTitleInput.value.trim();
+                    const slot = targetVideoSlot.value;
+
+                    youtubeFeedback.classList.remove('hidden');
+
+                    if (!videoId) {
+                        youtubeFeedback.className = 'mt-4 p-3.5 rounded-xl bg-red-50 border border-red-300 text-xs sm:text-sm text-red-700 font-bold';
+                        youtubeFeedback.textContent = '※有効なYouTubeのURLを入力してください（例：https://www.youtube.com/watch?v=xxxxxxxxxxx または https://youtu.be/xxxxxxxxxxx）';
+                        return;
+                    }
+
+                    const embedUrl = `https://www.youtube.com/embed/${videoId}`;
+
+                    if (slot === '1' || slot === '2') {
+                        const iframe = document.getElementById(`iframe-slot-${slot}`);
+                        const placeholder = document.getElementById(`placeholder-slot-${slot}`);
+                        const titleEl = document.getElementById(`title-slot-${slot}`);
+
+                        if (iframe && placeholder) {
+                            iframe.src = embedUrl;
+                            iframe.classList.remove('hidden');
+                            placeholder.classList.add('hidden');
+                        }
+                        if (customTitle && titleEl) {
+                            titleEl.textContent = customTitle;
+                        }
+                    } else if (slot === 'new' && videoCardsGrid) {
+                        // 新しい動画カードを追加生成
+                        const card = document.createElement('div');
+                        card.className = 'bg-cream rounded-3xl p-5 sm:p-6 border border-sunflower-soft card-shadow flex flex-col';
+                        const displayTitle = customTitle || 'コールひまわり 演奏動画';
+
+                        card.innerHTML = `
+                            <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-earth-dark shadow-inner border border-sunflower-main/50">
+                                <iframe class="w-full h-full" src="${embedUrl}" title="${displayTitle}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                            </div>
+                            <div class="mt-4">
+                                <span class="inline-block text-xs font-bold bg-sunflower-main/50 text-earth-dark px-2.5 py-0.5 rounded-md">追加動画</span>
+                                <h3 class="font-serif text-lg sm:text-xl font-bold text-earth-dark mt-1.5"></h3>
+                            </div>
+                        `;
+                        card.querySelector('h3').textContent = displayTitle;
+                        videoCardsGrid.appendChild(card);
+                    }
+
+                    // 反映完了とHTMLコード用埋め込みURLを表示
+                    youtubeFeedback.className = 'mt-4 p-4 rounded-xl bg-leaf-light/70 border border-leaf-main text-xs sm:text-sm text-earth-dark space-y-1';
+                    youtubeFeedback.innerHTML = `
+                        <p class="font-bold text-leaf-dark"><i class="fa-solid fa-circle-check mr-1"></i>動画を反映しました！上のプレーヤーで再生できます。</p>
+                        <p class="text-xs text-earth-main">※ホームページに恒久的に保存する場合は、HTMLコード内の <code class="bg-white px-1.5 py-0.5 rounded border border-sunflower-soft">src=""</code> に次の埋め込みURLを貼り付けてください：<br>
+                        <strong class="select-all text-earth-dark">${embedUrl}</strong></p>
+                    `;
+                });
+            }
+        });
+    </script>
+</body>
+</html>
